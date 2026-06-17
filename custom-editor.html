@@ -1,0 +1,2154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jojo Metro Design Studio | Custom T-Shirt Editor</title>
+  <meta name="description" content="Design custom t-shirts online with product colors, text, upload, clipart, layers, front/back editing, and instant quote preview.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Oswald:wght@500;700&family=Pacifico&family=Rye&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #15181d;
+      --muted: #66717d;
+      --paper: #ffffff;
+      --soft: #f4f7f9;
+      --panel: #fbfcfd;
+      --line: #d9e1e7;
+      --line-dark: #b7c3cc;
+      --navy: #10243e;
+      --blue: #2670c9;
+      --green: #12805c;
+      --mint: #e7f7ef;
+      --coral: #ff6b4a;
+      --amber: #f5b93f;
+      --shadow: 0 18px 42px rgba(16, 36, 62, 0.12);
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      height: 100vh;
+      color: var(--ink);
+      background: var(--soft);
+      font-family: var(--font);
+      line-height: 1.42;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img,
+    svg {
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .appbar {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      z-index: 50;
+    }
+
+    .brand {
+      min-width: 250px;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 950;
+      color: var(--navy);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: white;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      letter-spacing: 0;
+      box-shadow: 0 10px 20px rgba(38, 112, 201, 0.24);
+    }
+
+    .brand-copy {
+      display: grid;
+      line-height: 1.05;
+    }
+
+    .brand-copy small {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .app-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .workspace-title {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(18, 128, 92, 0.12);
+    }
+
+    .button {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 14px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: white;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 850;
+      white-space: nowrap;
+      transition: transform 120ms ease, background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+    }
+
+    .button:hover {
+      border-color: var(--line-dark);
+      box-shadow: 0 8px 20px rgba(16, 36, 62, 0.08);
+    }
+
+    .button:active {
+      transform: translateY(1px);
+    }
+
+    .button-primary {
+      color: white;
+      background: var(--coral);
+      box-shadow: 0 12px 26px rgba(255, 107, 74, 0.24);
+    }
+
+    .button-primary:hover {
+      background: #f15839;
+      border-color: transparent;
+    }
+
+    .button-dark {
+      color: white;
+      background: var(--navy);
+    }
+
+    .button-icon {
+      width: 40px;
+      padding: 0;
+    }
+
+    .editor-shell {
+      height: calc(100vh - 68px);
+      display: grid;
+      grid-template-columns: 320px minmax(420px, 1fr) 340px;
+      overflow: hidden;
+    }
+
+    .side-panel,
+    .inspector {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+    }
+
+    .side-panel {
+      border-right: 1px solid var(--line);
+    }
+
+    .inspector {
+      border-left: 1px solid var(--line);
+    }
+
+    .tool-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tool-tab {
+      min-height: 58px;
+      display: grid;
+      place-items: center;
+      gap: 3px;
+      border: 0;
+      border-right: 1px solid var(--line);
+      background: white;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 850;
+    }
+
+    .tool-tab:last-child {
+      border-right: 0;
+    }
+
+    .tool-tab svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+    }
+
+    .tool-tab.active {
+      color: var(--blue);
+      background: #f5f9fd;
+      box-shadow: inset 0 -3px 0 var(--blue);
+    }
+
+    .tool-body {
+      min-height: 0;
+      flex: 1;
+      overflow: auto;
+      padding: 18px;
+    }
+
+    .tool-panel {
+      display: none;
+    }
+
+    .tool-panel.active {
+      display: block;
+    }
+
+    .panel-title {
+      margin: 0 0 14px;
+      color: var(--navy);
+      font-size: 18px;
+      line-height: 1.12;
+    }
+
+    .panel-copy {
+      margin: -6px 0 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .field-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field-label {
+      display: grid;
+      gap: 7px;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .field,
+    .select,
+    .textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .textarea {
+      min-height: 88px;
+      padding: 10px 12px;
+      resize: vertical;
+    }
+
+    .field:focus,
+    .select:focus,
+    .textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(38, 112, 201, 0.14);
+    }
+
+    .product-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .product-button {
+      width: 100%;
+      min-height: 72px;
+      display: grid;
+      grid-template-columns: 50px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      text-align: left;
+    }
+
+    .product-button.active {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(38, 112, 201, 0.12);
+    }
+
+    .product-thumb {
+      width: 48px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--soft);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .product-copy b {
+      display: block;
+      color: var(--navy);
+      font-size: 14px;
+    }
+
+    .product-copy span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .product-price {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line-dark);
+      border-radius: 8px;
+      background: var(--swatch);
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.58);
+    }
+
+    .swatch.active {
+      border-color: var(--blue);
+      outline: 3px solid rgba(38, 112, 201, 0.16);
+    }
+
+    .add-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .text-style-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .toggle-button,
+    .pill-button {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: #303946;
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .toggle-button.active,
+    .pill-button.active {
+      color: white;
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .clipart-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .clipart-button {
+      min-height: 112px;
+      display: grid;
+      place-items: center;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--navy);
+      font-weight: 850;
+    }
+
+    .clipart-preview {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      color: var(--coral);
+    }
+
+    .clipart-preview svg {
+      width: 54px;
+      height: 54px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .clipart-preview img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+
+    .upload-drop {
+      display: grid;
+      place-items: center;
+      gap: 10px;
+      min-height: 180px;
+      padding: 20px;
+      border: 1px dashed var(--line-dark);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .upload-drop strong {
+      color: var(--navy);
+    }
+
+    .upload-drop input {
+      max-width: 230px;
+    }
+
+    .layers-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .layer-row {
+      min-height: 44px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .layer-row.active {
+      color: var(--navy);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(38, 112, 201, 0.12);
+    }
+
+    .layer-name {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .workspace {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background:
+        linear-gradient(90deg, rgba(16,36,62,0.04) 1px, transparent 1px),
+        linear-gradient(rgba(16,36,62,0.04) 1px, transparent 1px),
+        #edf3f7;
+      background-size: 28px 28px;
+    }
+
+    .work-toolbar {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,0.86);
+      backdrop-filter: blur(12px);
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .segmented {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .segment {
+      min-height: 36px;
+      padding: 0 14px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .segment.active {
+      color: white;
+      background: var(--navy);
+    }
+
+    .zoom-text {
+      min-width: 52px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      text-align: center;
+    }
+
+    .canvas-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      display: grid;
+      place-items: center;
+      padding: 44px;
+    }
+
+    .canvas-scale {
+      transform: scale(var(--zoom, 1));
+      transform-origin: center;
+      transition: transform 130ms ease;
+    }
+
+    .product-canvas {
+      width: 560px;
+      height: 660px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.62);
+      box-shadow: inset 0 0 0 1px rgba(16,36,62,0.07), 0 28px 70px rgba(16, 36, 62, 0.14);
+    }
+
+    .shirt {
+      --shirt-color: #ffffff;
+      position: relative;
+      width: 430px;
+      height: 430px;
+      filter: drop-shadow(0 28px 30px rgba(16, 36, 62, 0.18));
+    }
+
+    .shirt-base {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .shirt-tint {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--shirt-color);
+      mix-blend-mode: multiply;
+      opacity: var(--shirt-tint-opacity, 0);
+      pointer-events: none;
+      mask: url("/custom-assets/tshirt-front-base-web.png") center / contain no-repeat;
+      -webkit-mask: url("/custom-assets/tshirt-front-base-web.png") center / contain no-repeat;
+      z-index: 2;
+    }
+
+    .print-area {
+      position: absolute;
+      left: 50%;
+      top: 146px;
+      width: 180px;
+      height: 210px;
+      transform: translateX(-50%);
+      border: 1px dashed rgba(38,112,201,0.58);
+      background: rgba(38,112,201,0.035);
+      z-index: 6;
+      touch-action: none;
+    }
+
+    .print-area::before {
+      content: "PRINT AREA";
+      position: absolute;
+      left: 8px;
+      top: 7px;
+      color: rgba(16,36,62,0.36);
+      font-size: 9px;
+      font-weight: 950;
+      letter-spacing: 0.12em;
+      pointer-events: none;
+    }
+
+    .print-area.hide-guides {
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .print-area.hide-guides::before {
+      display: none;
+    }
+
+    .design-object {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+      height: var(--h);
+      transform: translate(-50%, -50%) rotate(var(--r));
+      transform-origin: center;
+      display: grid;
+      place-items: center;
+      color: var(--object-color);
+      cursor: move;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .design-object.selected {
+      outline: 1.5px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .design-text {
+      width: 100%;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      text-align: center;
+      font-family: var(--object-font);
+      font-size: var(--object-size);
+      line-height: 1.02;
+      font-weight: var(--object-weight);
+      letter-spacing: var(--object-tracking);
+      color: currentColor;
+      text-transform: var(--object-transform);
+      text-shadow: var(--object-shadow);
+    }
+
+    .design-image,
+    .design-clip {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .handle {
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border: 2px solid white;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 2px 8px rgba(16,36,62,0.2);
+      display: none;
+    }
+
+    .selected .handle {
+      display: block;
+    }
+
+    .handle.resize {
+      right: -10px;
+      bottom: -10px;
+      cursor: nwse-resize;
+    }
+
+    .handle.rotate {
+      left: 50%;
+      top: -30px;
+      transform: translateX(-50%);
+      cursor: grab;
+    }
+
+    .handle.rotate::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 11px;
+      width: 1px;
+      height: 18px;
+      background: var(--blue);
+      transform: translateX(-50%);
+    }
+
+    .canvas-hint {
+      position: absolute;
+      left: 18px;
+      bottom: 16px;
+      color: rgba(16,36,62,0.5);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .inspector-scroll {
+      min-height: 0;
+      flex: 1;
+      overflow: auto;
+      padding: 18px;
+    }
+
+    .inspector-card {
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .inspector-card h2,
+    .inspector-card h3 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: 16px;
+      line-height: 1.12;
+    }
+
+    .empty-selection {
+      min-height: 120px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: 1fr 58px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+    }
+
+    .size-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .size-button {
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .size-button.active {
+      color: white;
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .quote-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .quote-row strong {
+      color: var(--navy);
+      text-align: right;
+    }
+
+    .quote-total {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 14px;
+      color: var(--navy);
+    }
+
+    .quote-total span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .quote-total strong {
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .note {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      z-index: 80;
+      min-height: 42px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: white;
+      box-shadow: var(--shadow);
+      transform: translateX(-50%);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .toast.show {
+      display: flex;
+    }
+
+    @media (max-width: 1180px) {
+      body {
+        height: auto;
+        overflow: auto;
+      }
+
+      .appbar {
+        position: sticky;
+        top: 0;
+      }
+
+      .workspace-title {
+        display: none;
+      }
+
+      .editor-shell {
+        height: auto;
+        min-height: calc(100vh - 68px);
+        grid-template-columns: 300px minmax(420px, 1fr);
+      }
+
+      .inspector {
+        grid-column: 1 / -1;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .inspector-scroll {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .inspector-card {
+        margin: 0;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .appbar {
+        height: auto;
+        min-height: 64px;
+        flex-wrap: wrap;
+        padding: 12px;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .brand-copy small {
+        display: none;
+      }
+
+      .app-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .app-actions .button {
+        width: 100%;
+      }
+
+      .editor-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .side-panel {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .tool-body {
+        max-height: none;
+      }
+
+      .work-toolbar {
+        flex-wrap: wrap;
+        min-height: auto;
+        padding: 12px;
+      }
+
+      .canvas-stage {
+        min-height: 620px;
+        padding: 18px;
+      }
+
+      .product-canvas {
+        width: 430px;
+        height: 570px;
+      }
+
+      .shirt {
+        transform: scale(0.84);
+      }
+
+      .inspector-scroll {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .tool-tabs {
+        grid-template-columns: repeat(5, 1fr);
+      }
+
+      .tool-tab {
+        min-height: 52px;
+        font-size: 10px;
+      }
+
+      .canvas-stage {
+        overflow: hidden;
+      }
+
+      .product-canvas {
+        width: 360px;
+        height: 520px;
+      }
+
+      .shirt {
+        transform: scale(0.72);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="appbar">
+    <a class="brand" href="/custom-tshirts.html">
+      <span class="brand-mark">JM</span>
+      <span class="brand-copy">
+        <span>Jojo Metro Design Studio</span>
+        <small>Custom apparel editor</small>
+      </span>
+    </a>
+    <div class="workspace-title">
+      <span class="status-dot"></span>
+      <span>Front side active - drag artwork inside the print area</span>
+    </div>
+    <div class="app-actions">
+      <button class="button" id="copyQuoteTop">Copy Quote</button>
+      <button class="button button-dark" id="downloadProof">Download Proof</button>
+      <button class="button button-dark" id="exportPsd">Export PSD</button>
+      <button class="button button-primary" id="saveDesign">Save Design</button>
+    </div>
+  </header>
+
+  <main class="editor-shell">
+    <aside class="side-panel" aria-label="Design tools">
+      <div class="tool-tabs" role="tablist" aria-label="Editor tools">
+        <button class="tool-tab active" data-panel="products" aria-label="Products">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10l3 5-3 2v9H7v-9L4 9l3-5Z" stroke-width="2" stroke-linejoin="round"/><path d="M9 4c.6 1.6 1.6 2.4 3 2.4S14.4 5.6 15 4" stroke-width="2" stroke-linecap="round"/></svg>
+          Product
+        </button>
+        <button class="tool-tab" data-panel="text" aria-label="Text">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M9 6v12m6 0H9m6-12v12" stroke-width="2" stroke-linecap="round"/></svg>
+          Text
+        </button>
+        <button class="tool-tab" data-panel="art" aria-label="Art">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.6 5.4L20 9.2l-4 4 1 5.8-5-2.9L7 19l1-5.8-4-4 5.4-.8L12 3Z" stroke-width="2" stroke-linejoin="round"/></svg>
+          Art
+        </button>
+        <button class="tool-tab" data-panel="upload" aria-label="Upload">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0 4 4m-4-4-4 4M5 16v3h14v-3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Upload
+        </button>
+        <button class="tool-tab" data-panel="layers" aria-label="Layers">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m12 4 8 4-8 4-8-4 8-4Zm-6 8 6 3 6-3M6 16l6 3 6-3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Layers
+        </button>
+      </div>
+
+      <div class="tool-body">
+        <section class="tool-panel active" id="panel-products">
+          <h1 class="panel-title">Choose a product</h1>
+          <p class="panel-copy">Switch products without losing the artwork on each side.</p>
+          <div class="product-list" id="productList"></div>
+          <div class="swatches" id="shirtSwatches" aria-label="Garment colors"></div>
+        </section>
+
+        <section class="tool-panel" id="panel-text">
+          <h2 class="panel-title">Add and style text</h2>
+          <div class="field-stack">
+            <label class="field-label">Text
+              <textarea class="textarea" id="newText">Metro Custom Club</textarea>
+            </label>
+            <div class="add-row">
+              <button class="button button-primary" id="addText">Add Text</button>
+              <button class="button" id="replaceText">Update Selected</button>
+            </div>
+            <label class="field-label">Font
+              <select class="select" id="fontSelect">
+                <option value="Inter, Arial, sans-serif">Modern Sans</option>
+                <option value="Georgia, serif">Classic Serif</option>
+                <option value="'Arial Black', Impact, sans-serif">Bold Block</option>
+                <option value="'Trebuchet MS', Arial, sans-serif">Friendly</option>
+                <option value="'Courier New', monospace">Mono</option>
+                <option value="'Bebas Neue', Impact, sans-serif">Bebas Neue</option>
+                <option value="'Oswald', Arial, sans-serif">Oswald Sport</option>
+                <option value="'Anton', Impact, sans-serif">Anton Poster</option>
+                <option value="'Pacifico', cursive">Pacifico Script</option>
+                <option value="'Rye', Georgia, serif">Rye Vintage</option>
+              </select>
+            </label>
+            <label class="field-label">Text color
+              <input class="field" id="textColor" type="color" value="#10243e">
+            </label>
+            <div class="text-style-grid">
+              <button class="toggle-button active" id="boldToggle">Bold</button>
+              <button class="toggle-button" id="uppercaseToggle">Upper</button>
+              <button class="toggle-button" id="outlineToggle">Outline</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tool-panel" id="panel-art">
+          <h2 class="panel-title">Add design art</h2>
+          <p class="panel-copy">Original built-in vector marks for quick mockups. Replace these later with a real clipart library or AI generation API.</p>
+          <div class="clipart-grid" id="clipartGrid"></div>
+        </section>
+
+        <section class="tool-panel" id="panel-upload">
+          <h2 class="panel-title">Upload artwork</h2>
+          <div class="upload-drop">
+            <strong>PNG, JPG, or SVG mockups</strong>
+            <span>Uploaded images stay in your browser in this prototype.</span>
+            <input id="imageUpload" type="file" accept="image/*">
+          </div>
+          <p class="panel-copy" style="margin-top:16px">For production, add file-size checks, transparent PNG support, print-area validation, and 300 DPI artwork rules.</p>
+        </section>
+
+        <section class="tool-panel" id="panel-layers">
+          <h2 class="panel-title">Artwork layers</h2>
+          <div class="field-stack">
+            <div class="add-row">
+              <button class="button" id="bringForward">Forward</button>
+              <button class="button" id="sendBackward">Backward</button>
+              <button class="button" id="duplicateLayer">Duplicate</button>
+              <button class="button" id="deleteLayer">Delete</button>
+            </div>
+            <div class="layers-list" id="layersList"></div>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <section class="workspace" aria-label="Design canvas">
+      <div class="work-toolbar">
+        <div class="toolbar-group">
+          <div class="segmented" aria-label="Product side">
+            <button class="segment active" data-side="front">Front</button>
+            <button class="segment" data-side="back">Back</button>
+          </div>
+          <button class="button" id="toggleGuides">Hide Guides</button>
+        </div>
+        <div class="toolbar-group">
+          <button class="button button-icon" id="zoomOut" aria-label="Zoom out">-</button>
+          <span class="zoom-text" id="zoomText">100%</span>
+          <button class="button button-icon" id="zoomIn" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+
+      <div class="canvas-stage">
+        <div class="canvas-scale" id="canvasScale">
+          <div class="product-canvas">
+            <div class="shirt" id="shirt">
+              <img class="shirt-base" id="shirtBase" src="/custom-assets/tshirt-front-base-web.png" alt="">
+              <div class="shirt-tint" id="shirtTint"></div>
+              <div class="print-area" id="printArea" aria-label="Printable design area"></div>
+            </div>
+            <div class="canvas-hint">Select an element to move, resize, rotate, duplicate, or delete.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="inspector" aria-label="Design inspector">
+      <div class="inspector-scroll">
+        <section class="inspector-card" id="selectionCard">
+          <h2>Selected object</h2>
+          <div id="selectionControls" class="empty-selection">Select text or artwork on the shirt to edit exact settings.</div>
+        </section>
+
+        <section class="inspector-card">
+          <h3>Order setup</h3>
+          <div class="field-stack">
+            <label class="field-label">Quantity
+              <div class="range-row">
+                <input id="quantityRange" type="range" min="1" max="144" value="24">
+                <input class="field" id="quantityNumber" type="number" min="1" max="144" value="24">
+              </div>
+            </label>
+            <label class="field-label">Size
+              <div class="size-grid" id="sizeGrid">
+                <button class="size-button" data-size="S">S</button>
+                <button class="size-button" data-size="M">M</button>
+                <button class="size-button active" data-size="L">L</button>
+                <button class="size-button" data-size="XL">XL</button>
+                <button class="size-button" data-size="2XL">2XL</button>
+              </div>
+            </label>
+            <label class="field-label">Print method
+              <select class="select" id="printMethod">
+                <option value="Digital">Digital print</option>
+                <option value="Screen">Screen print</option>
+                <option value="Embroidery">Embroidery</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="inspector-card">
+          <h3>Quote preview</h3>
+          <div class="quote-row"><span>Product</span><strong id="quoteProduct">Classic Tee</strong></div>
+          <div class="quote-row"><span>Side</span><strong id="quoteSide">Front</strong></div>
+          <div class="quote-row"><span>Artwork layers</span><strong id="quoteLayers">0</strong></div>
+          <div class="quote-row"><span>Unit estimate</span><strong id="quoteUnit">$0.00</strong></div>
+          <div class="quote-total"><span>Subtotal</span><strong id="quoteTotal">$0.00</strong></div>
+          <button class="button button-primary" id="copyQuote">Copy Quote</button>
+          <p class="note" id="quoteNote">Static prototype estimate. Real checkout needs shipping, tax, blank cost, print provider, and artwork review.</p>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const products = [
+      { id: "classic", name: "Classic Tee", detail: "Everyday cotton fit", price: 18, short: "TEE" },
+      { id: "premium", name: "Premium Tee", detail: "Retail fit, smoother hand", price: 24, short: "PRO" },
+      { id: "hoodie", name: "Pullover Hoodie", detail: "Fleece team merch", price: 39, short: "HD" },
+      { id: "youth", name: "Youth Tee", detail: "Family and school sizes", price: 17, short: "KID" }
+    ];
+
+    const shirtColors = [
+      ["#ffffff", "White"],
+      ["#20242a", "Black"],
+      ["#113a5f", "Navy"],
+      ["#dceaf7", "Powder Blue"],
+      ["#f7d36f", "Gold"],
+      ["#e46a54", "Coral"],
+      ["#1d7b62", "Forest"],
+      ["#cbd2da", "Heather"]
+    ];
+
+    const fontChoices = [
+      ["Inter, Arial, sans-serif", "Modern Sans"],
+      ["Georgia, serif", "Classic Serif"],
+      ["'Arial Black', Impact, sans-serif", "Bold Block"],
+      ["'Trebuchet MS', Arial, sans-serif", "Friendly"],
+      ["'Courier New', monospace", "Mono"],
+      ["'Bebas Neue', Impact, sans-serif", "Bebas Neue"],
+      ["'Oswald', Arial, sans-serif", "Oswald Sport"],
+      ["'Anton', Impact, sans-serif", "Anton Poster"],
+      ["'Pacifico', cursive", "Pacifico Script"],
+      ["'Rye', Georgia, serif", "Rye Vintage"]
+    ];
+
+    const cliparts = [
+      {
+        id: "bolt",
+        label: "Lightning",
+        svg: '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M38 4 13 36h18l-5 24 25-34H34L38 4Z"/></svg>'
+      },
+      {
+        id: "heart",
+        label: "Heart",
+        svg: '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 55S8 40 8 22c0-8 6-13 13-13 5 0 9 3 11 7 2-4 6-7 11-7 7 0 13 5 13 13 0 18-24 33-24 33Z"/></svg>'
+      },
+      {
+        id: "paw",
+        label: "Pet Paw",
+        svg: '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="24" r="7"/><circle cx="32" cy="17" r="7"/><circle cx="46" cy="24" r="7"/><circle cx="24" cy="39" r="6"/><circle cx="40" cy="39" r="6"/><path d="M18 47c2-9 9-15 14-15s12 6 14 15c1 5-3 9-8 8-2-1-4-2-6-2s-4 1-6 2c-5 1-9-3-8-8Z"/></svg>'
+      },
+      {
+        id: "shield",
+        label: "Team Shield",
+        svg: '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 5 52 13v15c0 14-8 24-20 31C20 52 12 42 12 28V13l20-8Z"/><path d="M21 28h22M32 16v30"/></svg>'
+      },
+      {
+        id: "sun",
+        label: "Sun Club",
+        svg: '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="12"/><path d="M32 5v10M32 49v10M5 32h10M49 32h10M13 13l7 7M44 44l7 7M51 13l-7 7M20 44l-7 7"/></svg>'
+      },
+      {
+        id: "mountain",
+        label: "Outdoors",
+        svg: '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M6 52 24 18l10 18 7-11 17 27H6Z"/><path d="m20 26 4 5 4-5M39 31l3 4 3-4"/></svg>'
+      }
+    ];
+
+    const generatedArt = [
+      { id: "golden-retriever", label: "Bandana Retriever", src: "/custom-art/golden-retriever-web.png" },
+      { id: "retro-mountain", label: "Retro Mountain", src: "/custom-art/retro-mountain-web.png" },
+      { id: "coffee-astronaut", label: "Coffee Astronaut", src: "/custom-art/coffee-astronaut-web.png" },
+      { id: "skate-cat", label: "Skate Cat", src: "/custom-art/skate-cat-web.png" },
+      { id: "floral-bolt", label: "Floral Bolt", src: "/custom-art/floral-bolt-web.png" },
+      { id: "happy-ramen", label: "Happy Ramen", src: "/custom-art/happy-ramen-web.png" }
+    ];
+
+    const state = {
+      productId: "classic",
+      side: "front",
+      color: "#ffffff",
+      size: "L",
+      qty: 24,
+      method: "Digital",
+      zoom: 1,
+      guides: true,
+      selectedId: null,
+      objects: {
+        front: [],
+        back: []
+      }
+    };
+
+    const els = {
+      productList: document.getElementById("productList"),
+      shirtSwatches: document.getElementById("shirtSwatches"),
+      clipartGrid: document.getElementById("clipartGrid"),
+      printArea: document.getElementById("printArea"),
+      shirt: document.getElementById("shirt"),
+      shirtBase: document.getElementById("shirtBase"),
+      shirtTint: document.getElementById("shirtTint"),
+      layersList: document.getElementById("layersList"),
+      newText: document.getElementById("newText"),
+      fontSelect: document.getElementById("fontSelect"),
+      textColor: document.getElementById("textColor"),
+      boldToggle: document.getElementById("boldToggle"),
+      uppercaseToggle: document.getElementById("uppercaseToggle"),
+      outlineToggle: document.getElementById("outlineToggle"),
+      imageUpload: document.getElementById("imageUpload"),
+      selectionControls: document.getElementById("selectionControls"),
+      quantityRange: document.getElementById("quantityRange"),
+      quantityNumber: document.getElementById("quantityNumber"),
+      printMethod: document.getElementById("printMethod"),
+      quoteProduct: document.getElementById("quoteProduct"),
+      quoteSide: document.getElementById("quoteSide"),
+      quoteLayers: document.getElementById("quoteLayers"),
+      quoteUnit: document.getElementById("quoteUnit"),
+      quoteTotal: document.getElementById("quoteTotal"),
+      quoteNote: document.getElementById("quoteNote"),
+      canvasScale: document.getElementById("canvasScale"),
+      zoomText: document.getElementById("zoomText"),
+      toast: document.getElementById("toast")
+    };
+
+    let drag = null;
+
+    function uid() {
+      return Math.random().toString(36).slice(2, 10);
+    }
+
+    function currentObjects() {
+      return state.objects[state.side];
+    }
+
+    function selectedObject() {
+      return currentObjects().find((item) => item.id === state.selectedId) || null;
+    }
+
+    function activeProduct() {
+      return products.find((item) => item.id === state.productId) || products[0];
+    }
+
+    function currentShirtBase() {
+      return state.side === "back" ? "/custom-assets/tshirt-back-base-web.png" : "/custom-assets/tshirt-front-base-web.png";
+    }
+
+    function colorTintOpacity(hex) {
+      if (!hex || hex.toLowerCase() === "#ffffff") return 0;
+      const value = hex.replace("#", "");
+      const r = parseInt(value.slice(0, 2), 16);
+      const g = parseInt(value.slice(2, 4), 16);
+      const b = parseInt(value.slice(4, 6), 16);
+      const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+      return Math.max(0.28, Math.min(0.72, 0.82 - luminance * 0.5));
+    }
+
+    function svgData(svg) {
+      const cleaned = svg.replace("<svg ", '<svg fill="none" stroke="currentColor" ');
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(cleaned);
+    }
+
+    function money(value) {
+      return "$" + value.toFixed(2);
+    }
+
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => els.toast.classList.remove("show"), 1800);
+    }
+
+    function discountFor(qty) {
+      if (qty >= 96) return 0.68;
+      if (qty >= 48) return 0.74;
+      if (qty >= 24) return 0.82;
+      if (qty >= 12) return 0.9;
+      return 1;
+    }
+
+    function methodAddOn() {
+      if (state.method === "Embroidery") return 7;
+      if (state.method === "Screen") return state.qty >= 24 ? 2.5 : 5;
+      return 4;
+    }
+
+    function quote() {
+      const base = activeProduct().price;
+      const layerAdd = Math.max(0, currentObjects().length - 1) * 1.4;
+      const unit = (base + methodAddOn() + layerAdd) * discountFor(state.qty);
+      return { unit, total: unit * state.qty };
+    }
+
+    function renderProducts() {
+      els.productList.innerHTML = products.map((product) => `
+        <button class="product-button ${product.id === state.productId ? "active" : ""}" data-product="${product.id}">
+          <span class="product-thumb">${product.short}</span>
+          <span class="product-copy"><b>${product.name}</b><span>${product.detail}</span></span>
+          <span class="product-price">From ${money(product.price)}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderSwatches() {
+      els.shirtSwatches.innerHTML = shirtColors.map(([color, label]) => `
+        <button class="swatch ${color === state.color ? "active" : ""}" style="--swatch:${color}" data-color="${color}" aria-label="${label}"></button>
+      `).join("");
+    }
+
+    function renderClipart() {
+      const aiCards = generatedArt.map((art) => `
+        <button class="clipart-button" data-generated="${art.id}">
+          <span class="clipart-preview"><img src="${art.src}" alt=""></span>
+          <span>${art.label}</span>
+        </button>
+      `);
+      const vectorCards = cliparts.map((clip) => `
+        <button class="clipart-button" data-clip="${clip.id}">
+          <span class="clipart-preview">${clip.svg}</span>
+          <span>${clip.label}</span>
+        </button>
+      `);
+      els.clipartGrid.innerHTML = [...aiCards, ...vectorCards].join("");
+    }
+
+    function renderCanvas() {
+      const shirtBase = currentShirtBase();
+      els.shirt.style.setProperty("--shirt-color", state.color);
+      els.shirt.style.setProperty("--shirt-tint-opacity", String(colorTintOpacity(state.color)));
+      els.shirtBase.src = shirtBase;
+      els.shirtTint.style.mask = `url("${shirtBase}") center / contain no-repeat`;
+      els.shirtTint.style.webkitMask = `url("${shirtBase}") center / contain no-repeat`;
+      els.printArea.classList.toggle("hide-guides", !state.guides);
+      els.printArea.innerHTML = currentObjects().map((object) => {
+        const common = `class="design-object ${object.id === state.selectedId ? "selected" : ""}" data-id="${object.id}" style="--x:${object.x}%;--y:${object.y}%;--w:${object.w}%;--h:${object.h}%;--r:${object.r}deg;--object-color:${object.color};--object-font:${object.font};--object-size:${object.fontSize}px;--object-weight:${object.weight};--object-tracking:${object.tracking}px;--object-transform:${object.uppercase ? "uppercase" : "none"};--object-shadow:${object.outline ? "0 1px 0 #fff,1px 0 0 #fff,0 -1px 0 #fff,-1px 0 0 #fff" : "none"}"`;
+        const handles = '<span class="handle resize" data-handle="resize"></span><span class="handle rotate" data-handle="rotate"></span>';
+        if (object.type === "text") {
+          return `<div ${common}><div class="design-text">${escapeHtml(object.text)}</div>${handles}</div>`;
+        }
+        if (object.type === "clipart") {
+          return `<div ${common}><img class="design-clip" alt="${object.name}" src="${object.src}">${handles}</div>`;
+        }
+        return `<div ${common}><img class="design-image" alt="${object.name}" src="${object.src}">${handles}</div>`;
+      }).join("");
+      renderLayers();
+      renderSelection();
+      renderQuote();
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+
+    function renderLayers() {
+      const objects = [...currentObjects()].reverse();
+      els.layersList.innerHTML = objects.length ? objects.map((object, index) => `
+        <button class="layer-row ${object.id === state.selectedId ? "active" : ""}" data-layer="${object.id}">
+          <span class="layer-name">${objects.length - index}. ${escapeHtml(layerLabel(object))}</span>
+          <span>${object.type}</span>
+        </button>
+      `).join("") : '<div class="empty-selection">No artwork on this side yet.</div>';
+    }
+
+    function layerLabel(object) {
+      if (object.type === "text") return object.text || "Text";
+      return object.name || "Artwork";
+    }
+
+    function renderFontOptions(selectedFont) {
+      return fontChoices.map(([value, label]) => {
+        const selected = value === selectedFont ? " selected" : "";
+        return `<option value="${escapeHtml(value)}"${selected}>${escapeHtml(label)}</option>`;
+      }).join("");
+    }
+
+    function renderSelection() {
+      const object = selectedObject();
+      if (!object) {
+        els.selectionControls.className = "empty-selection";
+        els.selectionControls.innerHTML = "Select text or artwork on the shirt to edit exact settings.";
+        return;
+      }
+      els.selectionControls.className = "field-stack";
+      const textControls = object.type === "text" ? `
+        <label class="field-label">Text
+          <textarea class="textarea" id="selText">${escapeHtml(object.text)}</textarea>
+        </label>
+        <label class="field-label">Font
+          <select class="select" id="selFont">${renderFontOptions(object.font)}</select>
+        </label>
+        <label class="field-label">Font size
+          <div class="range-row">
+            <input id="selFontSize" type="range" min="12" max="72" value="${object.fontSize}">
+            <input class="field" id="selFontSizeNumber" type="number" min="12" max="72" value="${object.fontSize}">
+          </div>
+        </label>
+        <label class="field-label">Tracking
+          <div class="range-row">
+            <input id="selTracking" type="range" min="0" max="8" value="${object.tracking}">
+            <input class="field" id="selTrackingNumber" type="number" min="0" max="8" value="${object.tracking}">
+          </div>
+        </label>
+      ` : "";
+      els.selectionControls.innerHTML = `
+        ${textControls}
+        <label class="field-label">Color
+          <input class="field" id="selColor" type="color" value="${object.color}">
+        </label>
+        <div class="control-grid">
+          <label class="field-label">X
+            <input class="field" id="selX" type="number" min="0" max="100" value="${Math.round(object.x)}">
+          </label>
+          <label class="field-label">Y
+            <input class="field" id="selY" type="number" min="0" max="100" value="${Math.round(object.y)}">
+          </label>
+          <label class="field-label">Width
+            <input class="field" id="selW" type="number" min="5" max="100" value="${Math.round(object.w)}">
+          </label>
+          <label class="field-label">Height
+            <input class="field" id="selH" type="number" min="5" max="100" value="${Math.round(object.h)}">
+          </label>
+        </div>
+        <label class="field-label">Rotation
+          <div class="range-row">
+            <input id="selRot" type="range" min="-180" max="180" value="${Math.round(object.r)}">
+            <input class="field" id="selRotNumber" type="number" min="-180" max="180" value="${Math.round(object.r)}">
+          </div>
+        </label>
+      `;
+      bindSelectionInputs(object.id);
+    }
+
+    function bindSelectionInputs(id) {
+      const object = selectedObject();
+      if (!object || object.id !== id) return;
+      const update = (key, value) => {
+        const target = selectedObject();
+        if (!target) return;
+        target[key] = value;
+        renderCanvas();
+      };
+      const numeric = (input, key, min, max) => {
+        const el = document.getElementById(input);
+        if (!el) return;
+        el.addEventListener("input", () => {
+          const value = Math.max(min, Math.min(max, Number(el.value) || min));
+          update(key, value);
+        });
+      };
+      const pair = (range, number, key, min, max) => {
+        const r = document.getElementById(range);
+        const n = document.getElementById(number);
+        if (!r || !n) return;
+        const sync = (source, target) => {
+          const value = Math.max(min, Math.min(max, Number(source.value) || min));
+          target.value = value;
+          update(key, value);
+        };
+        r.addEventListener("input", () => sync(r, n));
+        n.addEventListener("input", () => sync(n, r));
+      };
+      const color = document.getElementById("selColor");
+      if (color) color.addEventListener("input", () => update("color", color.value));
+      const text = document.getElementById("selText");
+      if (text) text.addEventListener("input", () => update("text", text.value || "Text"));
+      const font = document.getElementById("selFont");
+      if (font) font.addEventListener("change", () => update("font", font.value));
+      numeric("selX", "x", 0, 100);
+      numeric("selY", "y", 0, 100);
+      numeric("selW", "w", 5, 100);
+      numeric("selH", "h", 5, 100);
+      pair("selRot", "selRotNumber", "r", -180, 180);
+      pair("selFontSize", "selFontSizeNumber", "fontSize", 12, 72);
+      pair("selTracking", "selTrackingNumber", "tracking", 0, 8);
+    }
+
+    function renderQuote() {
+      const q = quote();
+      els.quoteProduct.textContent = activeProduct().name;
+      els.quoteSide.textContent = state.side[0].toUpperCase() + state.side.slice(1);
+      els.quoteLayers.textContent = String(currentObjects().length);
+      els.quoteUnit.textContent = money(q.unit);
+      els.quoteTotal.textContent = money(q.total);
+      els.quantityRange.value = state.qty;
+      els.quantityNumber.value = state.qty;
+      els.printMethod.value = state.method;
+    }
+
+    function addTextLayer(text) {
+      const object = {
+        id: uid(),
+        type: "text",
+        text: text || "Custom Text",
+        x: 50,
+        y: 48,
+        w: 62,
+        h: 24,
+        r: 0,
+        color: els.textColor.value,
+        font: els.fontSelect.value,
+        fontSize: 28,
+        weight: els.boldToggle.classList.contains("active") ? 950 : 700,
+        tracking: 0,
+        uppercase: els.uppercaseToggle.classList.contains("active"),
+        outline: els.outlineToggle.classList.contains("active")
+      };
+      currentObjects().push(object);
+      state.selectedId = object.id;
+      renderCanvas();
+    }
+
+    function addImageLayer(src, name, type = "image") {
+      const object = {
+        id: uid(),
+        type,
+        name,
+        src,
+        x: 50,
+        y: 50,
+        w: 44,
+        h: 44,
+        r: 0,
+        color: "#10243e",
+        font: "Inter, Arial, sans-serif",
+        fontSize: 24,
+        weight: 900,
+        tracking: 0,
+        uppercase: false,
+        outline: false
+      };
+      currentObjects().push(object);
+      state.selectedId = object.id;
+      renderCanvas();
+    }
+
+    function selectObject(id) {
+      state.selectedId = id;
+      renderCanvas();
+    }
+
+    function duplicateSelected() {
+      const object = selectedObject();
+      if (!object) return showToast("Select a layer first.");
+      const copy = JSON.parse(JSON.stringify(object));
+      copy.id = uid();
+      copy.x = Math.min(96, copy.x + 5);
+      copy.y = Math.min(96, copy.y + 5);
+      currentObjects().push(copy);
+      state.selectedId = copy.id;
+      renderCanvas();
+    }
+
+    function deleteSelected() {
+      if (!state.selectedId) return showToast("Select a layer first.");
+      state.objects[state.side] = currentObjects().filter((item) => item.id !== state.selectedId);
+      state.selectedId = null;
+      renderCanvas();
+    }
+
+    function moveLayer(direction) {
+      const objects = currentObjects();
+      const index = objects.findIndex((item) => item.id === state.selectedId);
+      if (index < 0) return showToast("Select a layer first.");
+      const next = index + direction;
+      if (next < 0 || next >= objects.length) return;
+      [objects[index], objects[next]] = [objects[next], objects[index]];
+      renderCanvas();
+    }
+
+    function startDrag(event, element) {
+      const object = selectedObject();
+      if (!object) return;
+      const rect = els.printArea.getBoundingClientRect();
+      const handle = event.target.dataset.handle;
+      const center = {
+        x: rect.left + (object.x / 100) * rect.width,
+        y: rect.top + (object.y / 100) * rect.height
+      };
+      drag = {
+        id: object.id,
+        mode: handle || "move",
+        startX: event.clientX,
+        startY: event.clientY,
+        startObject: { ...object },
+        rect,
+        center,
+        startAngle: Math.atan2(event.clientY - center.y, event.clientX - center.x) * 180 / Math.PI
+      };
+      element.setPointerCapture?.(event.pointerId);
+      event.preventDefault();
+    }
+
+    function updateDrag(event) {
+      if (!drag) return;
+      const object = selectedObject();
+      if (!object || object.id !== drag.id) return;
+      if (drag.mode === "move") {
+        const dx = ((event.clientX - drag.startX) / drag.rect.width) * 100;
+        const dy = ((event.clientY - drag.startY) / drag.rect.height) * 100;
+        object.x = Math.max(0, Math.min(100, drag.startObject.x + dx));
+        object.y = Math.max(0, Math.min(100, drag.startObject.y + dy));
+      } else if (drag.mode === "resize") {
+        const dx = ((event.clientX - drag.startX) / drag.rect.width) * 100;
+        const dy = ((event.clientY - drag.startY) / drag.rect.height) * 100;
+        object.w = Math.max(8, Math.min(100, drag.startObject.w + dx));
+        object.h = Math.max(8, Math.min(100, drag.startObject.h + dy));
+      } else if (drag.mode === "rotate") {
+        const angle = Math.atan2(event.clientY - drag.center.y, event.clientX - drag.center.x) * 180 / Math.PI;
+        object.r = Math.round(drag.startObject.r + angle - drag.startAngle);
+      }
+      renderCanvas();
+    }
+
+    function endDrag() {
+      drag = null;
+    }
+
+    function setZoom(value) {
+      state.zoom = Math.max(0.6, Math.min(1.35, value));
+      els.canvasScale.style.setProperty("--zoom", state.zoom);
+      els.zoomText.textContent = Math.round(state.zoom * 100) + "%";
+    }
+
+    async function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    async function drawProofBase(ctx, box) {
+      const baseImage = await loadImage(currentShirtBase());
+      const baseCanvas = document.createElement("canvas");
+      baseCanvas.width = 768;
+      baseCanvas.height = 768;
+      const baseCtx = baseCanvas.getContext("2d");
+      baseCtx.drawImage(baseImage, 0, 0, baseCanvas.width, baseCanvas.height);
+      const tintOpacity = colorTintOpacity(state.color);
+      if (tintOpacity > 0) {
+        baseCtx.save();
+        baseCtx.globalCompositeOperation = "source-atop";
+        baseCtx.globalAlpha = tintOpacity;
+        baseCtx.fillStyle = state.color;
+        baseCtx.fillRect(0, 0, baseCanvas.width, baseCanvas.height);
+        baseCtx.restore();
+      }
+      ctx.drawImage(baseCanvas, box.x, box.y, box.size, box.size);
+    }
+
+    async function renderProofCanvas({ includeCaption = true } = {}) {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200;
+      canvas.height = 1400;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#f4f7f9";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const shirtBox = { x: 210, y: 145, size: 780 };
+      const proofScale = shirtBox.size / 430;
+      await drawProofBase(ctx, shirtBox);
+      const area = {
+        x: shirtBox.x + 125 * proofScale,
+        y: shirtBox.y + 146 * proofScale,
+        w: 180 * proofScale,
+        h: 210 * proofScale
+      };
+      for (const object of currentObjects()) {
+        const x = area.x + (object.x / 100) * area.w;
+        const y = area.y + (object.y / 100) * area.h;
+        const w = (object.w / 100) * area.w;
+        const h = (object.h / 100) * area.h;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(object.r * Math.PI / 180);
+        if (object.type === "text") {
+          ctx.fillStyle = object.color;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.font = `${object.weight} ${object.fontSize * proofScale}px ${object.font}`;
+          const lines = wrapText(ctx, object.uppercase ? object.text.toUpperCase() : object.text, w);
+          lines.forEach((line, index) => {
+            const lineY = (index - (lines.length - 1) / 2) * object.fontSize * proofScale * 1.14;
+            if (object.outline) {
+              ctx.strokeStyle = "#ffffff";
+              ctx.lineWidth = 6;
+              ctx.strokeText(line, 0, lineY);
+            }
+            ctx.fillText(line, 0, lineY);
+          });
+        } else {
+          const img = await loadImage(object.src);
+          ctx.drawImage(img, -w / 2, -h / 2, w, h);
+        }
+        ctx.restore();
+      }
+      if (includeCaption) {
+        ctx.fillStyle = "#10243e";
+        ctx.font = "700 34px Inter, Arial, sans-serif";
+        ctx.fillText(`Jojo Metro proof - ${activeProduct().name} - ${state.side}`, 60, 1280);
+      }
+      return canvas;
+    }
+
+    async function downloadProof() {
+      const canvas = await renderProofCanvas({ includeCaption: true });
+      const link = document.createElement("a");
+      link.download = `jojo-metro-${state.side}-proof.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("Proof image downloaded.");
+    }
+
+    function canvasToPsdBlob(canvas) {
+      const width = canvas.width;
+      const height = canvas.height;
+      const ctx = canvas.getContext("2d");
+      const rgba = ctx.getImageData(0, 0, width, height).data;
+      const channels = 3;
+      const channelSize = width * height;
+      const headerSize = 26;
+      const sectionSize = 4 + 4 + 4;
+      const compressionSize = 2;
+      const buffer = new ArrayBuffer(headerSize + sectionSize + compressionSize + channelSize * channels);
+      const view = new DataView(buffer);
+      const bytes = new Uint8Array(buffer);
+      let offset = 0;
+
+      const writeAscii = (value) => {
+        for (let i = 0; i < value.length; i += 1) bytes[offset++] = value.charCodeAt(i);
+      };
+      const writeUint16 = (value) => {
+        view.setUint16(offset, value, false);
+        offset += 2;
+      };
+      const writeUint32 = (value) => {
+        view.setUint32(offset, value, false);
+        offset += 4;
+      };
+
+      writeAscii("8BPS");
+      writeUint16(1);
+      offset += 6;
+      writeUint16(channels);
+      writeUint32(height);
+      writeUint32(width);
+      writeUint16(8);
+      writeUint16(3);
+      writeUint32(0);
+      writeUint32(0);
+      writeUint32(0);
+      writeUint16(0);
+
+      const pixelOffset = offset;
+      for (let channel = 0; channel < channels; channel += 1) {
+        for (let pixel = 0, source = 0; pixel < channelSize; pixel += 1, source += 4) {
+          const alpha = rgba[source + 3] / 255;
+          const value = rgba[source + channel] * alpha + 255 * (1 - alpha);
+          bytes[pixelOffset + channel * channelSize + pixel] = Math.round(value);
+        }
+      }
+      return new Blob([buffer], { type: "image/vnd.adobe.photoshop" });
+    }
+
+    async function exportPsd() {
+      const canvas = await renderProofCanvas({ includeCaption: false });
+      const blob = canvasToPsdBlob(canvas);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.download = `jojo-metro-${state.side}-design.psd`;
+      link.href = url;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+      showToast("PSD file exported.");
+    }
+
+    function wrapText(ctx, text, maxWidth) {
+      const words = String(text).split(/\s+/);
+      const lines = [];
+      let line = "";
+      words.forEach((word) => {
+        const next = line ? line + " " + word : word;
+        if (ctx.measureText(next).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = next;
+        }
+      });
+      if (line) lines.push(line);
+      return lines.slice(0, 4);
+    }
+
+    function quoteText() {
+      const q = quote();
+      return [
+        "Jojo Metro Design Studio quote",
+        "Product: " + activeProduct().name,
+        "Side: " + state.side,
+        "Color: " + state.color,
+        "Size: " + state.size,
+        "Quantity: " + state.qty,
+        "Print method: " + state.method,
+        "Layers: " + currentObjects().map(layerLabel).join(", "),
+        "Unit estimate: " + money(q.unit),
+        "Subtotal estimate: " + money(q.total)
+      ].join("\n");
+    }
+
+    async function copyQuote() {
+      try {
+        await navigator.clipboard.writeText(quoteText());
+        showToast("Quote copied.");
+      } catch (error) {
+        els.quoteNote.textContent = quoteText();
+      }
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".tool-tab").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".tool-tab").forEach((item) => item.classList.remove("active"));
+          document.querySelectorAll(".tool-panel").forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+          document.getElementById("panel-" + button.dataset.panel).classList.add("active");
+        });
+      });
+
+      els.productList.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-product]");
+        if (!button) return;
+        state.productId = button.dataset.product;
+        renderProducts();
+        renderQuote();
+      });
+
+      els.shirtSwatches.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-color]");
+        if (!button) return;
+        state.color = button.dataset.color;
+        renderSwatches();
+        renderCanvas();
+      });
+
+      document.getElementById("addText").addEventListener("click", () => addTextLayer(els.newText.value.trim()));
+      document.getElementById("replaceText").addEventListener("click", () => {
+        const object = selectedObject();
+        if (!object || object.type !== "text") return showToast("Select a text layer first.");
+        object.text = els.newText.value.trim() || "Custom Text";
+        object.font = els.fontSelect.value;
+        object.color = els.textColor.value;
+        object.weight = els.boldToggle.classList.contains("active") ? 950 : 700;
+        object.uppercase = els.uppercaseToggle.classList.contains("active");
+        object.outline = els.outlineToggle.classList.contains("active");
+        renderCanvas();
+      });
+
+      [els.boldToggle, els.uppercaseToggle, els.outlineToggle].forEach((button) => {
+        button.addEventListener("click", () => button.classList.toggle("active"));
+      });
+
+      els.clipartGrid.addEventListener("click", (event) => {
+        const generatedButton = event.target.closest("[data-generated]");
+        if (generatedButton) {
+          const art = generatedArt.find((item) => item.id === generatedButton.dataset.generated);
+          if (!art) return;
+          addImageLayer(art.src, art.label, "image");
+          return;
+        }
+        const button = event.target.closest("[data-clip]");
+        if (!button) return;
+        const clip = cliparts.find((item) => item.id === button.dataset.clip);
+        if (!clip) return;
+        addImageLayer(svgData(clip.svg), clip.label, "clipart");
+      });
+
+      els.imageUpload.addEventListener("change", () => {
+        const file = els.imageUpload.files && els.imageUpload.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => addImageLayer(reader.result, file.name, "image");
+        reader.readAsDataURL(file);
+      });
+
+      els.printArea.addEventListener("pointerdown", (event) => {
+        const objectEl = event.target.closest(".design-object");
+        if (!objectEl) {
+          state.selectedId = null;
+          renderCanvas();
+          return;
+        }
+        selectObject(objectEl.dataset.id);
+        startDrag(event, objectEl);
+      });
+      document.addEventListener("pointermove", updateDrag);
+      document.addEventListener("pointerup", endDrag);
+
+      els.layersList.addEventListener("click", (event) => {
+        const row = event.target.closest("[data-layer]");
+        if (row) selectObject(row.dataset.layer);
+      });
+
+      document.getElementById("bringForward").addEventListener("click", () => moveLayer(1));
+      document.getElementById("sendBackward").addEventListener("click", () => moveLayer(-1));
+      document.getElementById("duplicateLayer").addEventListener("click", duplicateSelected);
+      document.getElementById("deleteLayer").addEventListener("click", deleteSelected);
+
+      document.querySelectorAll(".segment").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".segment").forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+          state.side = button.dataset.side;
+          state.selectedId = null;
+          renderCanvas();
+        });
+      });
+
+      document.getElementById("toggleGuides").addEventListener("click", (event) => {
+        state.guides = !state.guides;
+        event.currentTarget.textContent = state.guides ? "Hide Guides" : "Show Guides";
+        renderCanvas();
+      });
+
+      document.getElementById("zoomIn").addEventListener("click", () => setZoom(state.zoom + 0.1));
+      document.getElementById("zoomOut").addEventListener("click", () => setZoom(state.zoom - 0.1));
+
+      els.quantityRange.addEventListener("input", () => {
+        state.qty = Number(els.quantityRange.value);
+        renderQuote();
+      });
+      els.quantityNumber.addEventListener("input", () => {
+        state.qty = Math.max(1, Math.min(144, Number(els.quantityNumber.value) || 1));
+        renderQuote();
+      });
+      els.printMethod.addEventListener("change", () => {
+        state.method = els.printMethod.value;
+        renderQuote();
+      });
+
+      document.querySelectorAll(".size-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".size-button").forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+          state.size = button.dataset.size;
+          renderQuote();
+        });
+      });
+
+      document.getElementById("copyQuote").addEventListener("click", copyQuote);
+      document.getElementById("copyQuoteTop").addEventListener("click", copyQuote);
+      document.getElementById("downloadProof").addEventListener("click", downloadProof);
+      document.getElementById("exportPsd").addEventListener("click", exportPsd);
+      document.getElementById("saveDesign").addEventListener("click", () => {
+        localStorage.setItem("jojoMetroDesign", JSON.stringify(state));
+        showToast("Design saved in this browser.");
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.target.matches("input, textarea, select")) return;
+        const object = selectedObject();
+        if (!object) return;
+        if (event.key === "Delete" || event.key === "Backspace") {
+          deleteSelected();
+        }
+        if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) {
+          event.preventDefault();
+          const step = event.shiftKey ? 5 : 1;
+          if (event.key === "ArrowUp") object.y = Math.max(0, object.y - step);
+          if (event.key === "ArrowDown") object.y = Math.min(100, object.y + step);
+          if (event.key === "ArrowLeft") object.x = Math.max(0, object.x - step);
+          if (event.key === "ArrowRight") object.x = Math.min(100, object.x + step);
+          renderCanvas();
+        }
+      });
+    }
+
+    function init() {
+      const saved = localStorage.getItem("jojoMetroDesign");
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          Object.assign(state, parsed);
+        } catch (error) {}
+      }
+      if (!state.objects.front.length && !state.objects.back.length) {
+        addTextLayer("Metro Custom Club");
+        state.objects.front.push({
+          id: uid(),
+          type: "clipart",
+          name: "Lightning",
+          src: svgData(cliparts[0].svg),
+          x: 50,
+          y: 64,
+          w: 28,
+          h: 28,
+          r: 0,
+          color: "#ff6b4a",
+          font: "Inter, Arial, sans-serif",
+          fontSize: 24,
+          weight: 900,
+          tracking: 0,
+          uppercase: false,
+          outline: false
+        });
+      }
+      state.selectedId = currentObjects()[0]?.id || null;
+      renderProducts();
+      renderSwatches();
+      renderClipart();
+      setZoom(state.zoom);
+      bindEvents();
+      renderCanvas();
+    }
+
+    init();
+  </script>
+</body>
+</html>

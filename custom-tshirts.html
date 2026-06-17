@@ -1,0 +1,2319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jojo Metro Custom Tees | Design T-Shirts Online</title>
+  <meta name="description" content="Create custom t-shirts, hoodies, kids tees, and pet gift shirts for teams, families, events, and small runs.">
+  <style>
+    :root {
+      --ink: #15181d;
+      --muted: #5f6975;
+      --paper: #ffffff;
+      --soft: #f5f7f8;
+      --line: #dce2e7;
+      --navy: #10243e;
+      --blue: #2670c9;
+      --green: #12805c;
+      --mint: #e8f7ef;
+      --coral: #ff6b4a;
+      --amber: #f5b93f;
+      --shadow: 0 18px 40px rgba(16, 36, 62, 0.12);
+      --radius: 8px;
+      --max: 1180px;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--font);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .site-top {
+      background: var(--navy);
+      color: #f6fbff;
+      font-size: 13px;
+    }
+
+    .top-inner,
+    .nav-inner,
+    .section-inner {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .top-inner {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .top-links {
+      display: flex;
+      gap: 18px;
+      color: rgba(255, 255, 255, 0.84);
+      white-space: nowrap;
+    }
+
+    .main-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 170px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 10px 22px rgba(38, 112, 201, 0.2);
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      display: grid;
+      line-height: 1.04;
+    }
+
+    .brand-text small {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-menu {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .nav-menu a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 0 13px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 750;
+      color: #303946;
+    }
+
+    .nav-menu a:hover {
+      background: var(--soft);
+      color: var(--blue);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 220px;
+      justify-content: flex-end;
+    }
+
+    .icon-button {
+      width: 42px;
+      height: 42px;
+      display: none;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--navy);
+    }
+
+    .icon-button img,
+    .button-icon-img,
+    .nav-icon-img {
+      display: block;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    .icon-button img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .button-icon-img,
+    .nav-icon-img {
+      width: 18px;
+      height: 18px;
+    }
+
+    .button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 850;
+      white-space: nowrap;
+      transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease, border-color 140ms ease;
+    }
+
+    .button:active {
+      transform: translateY(1px);
+    }
+
+    .button-primary {
+      background: var(--coral);
+      color: white;
+      box-shadow: 0 14px 28px rgba(255, 107, 74, 0.24);
+    }
+
+    .button-primary:hover {
+      background: #f25839;
+    }
+
+    .button-secondary {
+      color: var(--navy);
+      background: white;
+      border-color: var(--line);
+    }
+
+    .button-secondary:hover {
+      border-color: #b7c5d1;
+      box-shadow: 0 10px 24px rgba(16, 36, 62, 0.08);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 650px;
+      color: white;
+      background:
+        linear-gradient(120deg, rgba(16, 36, 62, 0.96) 0%, rgba(21, 73, 95, 0.9) 52%, rgba(28, 95, 94, 0.86) 100%),
+        url("/custom-assets/banner-dogs.jpg") center / cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 120px;
+      background: linear-gradient(180deg, rgba(255,255,255,0), white);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(var(--max), calc(100% - 40px));
+      min-height: 650px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 520px;
+      align-items: center;
+      gap: 52px;
+      padding: 72px 0 96px;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: #bcead5;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(44px, 6vw, 76px);
+      line-height: 0.98;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .hero-lede {
+      max-width: 590px;
+      margin: 24px 0 0;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 19px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .hero-actions .button-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .proof-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 36px;
+      max-width: 630px;
+    }
+
+    .proof {
+      min-height: 86px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .proof-icon {
+      width: 34px;
+      height: 34px;
+      display: block;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .proof strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 18px;
+    }
+
+    .proof span {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+    }
+
+    .hero-scene {
+      min-height: 520px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .shirt-stack {
+      position: relative;
+      width: 440px;
+      height: 500px;
+    }
+
+    .hero-shirt-img {
+      position: absolute;
+      left: 50%;
+      top: 42px;
+      width: min(420px, 92vw);
+      height: auto;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.3));
+    }
+
+    .mock-shirt {
+      position: absolute;
+      width: 270px;
+      height: 330px;
+      left: 84px;
+      top: 56px;
+      filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.32));
+    }
+
+    .mock-shirt::before,
+    .mock-shirt::after {
+      content: "";
+      position: absolute;
+      top: 72px;
+      width: 86px;
+      height: 108px;
+      background: inherit;
+      border-radius: 30px 16px 34px 26px;
+      z-index: -1;
+    }
+
+    .mock-shirt::before {
+      left: -52px;
+      transform: rotate(18deg);
+    }
+
+    .mock-shirt::after {
+      right: -52px;
+      transform: rotate(-18deg);
+    }
+
+    .shirt-front {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      border-radius: 58px 58px 20px 20px;
+      background: var(--shirt-color, #ffffff);
+    }
+
+    .shirt-front::before {
+      content: "";
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      width: 88px;
+      height: 72px;
+      transform: translateX(-50%);
+      border-radius: 0 0 48px 48px;
+      background: rgba(16, 36, 62, 0.92);
+      box-shadow: inset 0 -3px rgba(255, 255, 255, 0.12);
+    }
+
+    .shirt-front::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 40px 40px 16px 16px;
+      background: linear-gradient(120deg, rgba(255,255,255,0.22), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+
+    .hero-art {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 148px;
+      min-height: 142px;
+      transform: translate(-50%, -28%);
+      display: grid;
+      place-items: center;
+      padding: 14px;
+      color: var(--navy);
+      text-align: center;
+    }
+
+    .hero-art strong {
+      display: block;
+      font-size: 28px;
+      line-height: 0.95;
+    }
+
+    .hero-art span {
+      display: block;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--coral);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .floating-tile {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 62px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18);
+    }
+
+    .floating-tile b {
+      display: block;
+      font-size: 13px;
+    }
+
+    .floating-tile span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .tile-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: white;
+      overflow: hidden;
+    }
+
+    .tile-icon img {
+      width: 30px;
+      height: 30px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .tile-one {
+      left: 0;
+      top: 54px;
+    }
+
+    .tile-two {
+      right: -4px;
+      top: 210px;
+    }
+
+    .tile-three {
+      left: 24px;
+      bottom: 52px;
+    }
+
+    .trust-strip {
+      position: relative;
+      z-index: 2;
+      margin-top: -46px;
+    }
+
+    .trust-panel {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: center;
+      padding: 20px 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .trust-label strong {
+      display: block;
+      color: var(--navy);
+      font-size: 18px;
+    }
+
+    .trust-label span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .logo-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .logo-pill {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+      color: #66717c;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .logo-pill img {
+      width: 28px;
+      height: 28px;
+      display: block;
+      object-fit: contain;
+    }
+
+    section {
+      padding: 86px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      max-width: 650px;
+      margin: 0;
+      color: var(--navy);
+      font-size: 38px;
+      line-height: 1.06;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .section-heading p {
+      max-width: 420px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .product-card,
+    .template-card,
+    .method-card,
+    .step,
+    .faq-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .product-card {
+      overflow: hidden;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: #b8c8d5;
+      box-shadow: 0 16px 32px rgba(16, 36, 62, 0.1);
+    }
+
+    .product-visual {
+      height: 190px;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(180deg, #f8fbfd, #eef4f7);
+    }
+
+    .product-img {
+      width: 158px;
+      height: 158px;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 18px rgba(16, 36, 62, 0.14));
+      transition: transform 160ms ease;
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.04);
+    }
+
+    .mini-shirt {
+      position: relative;
+      width: 114px;
+      height: 142px;
+      border-radius: 30px 30px 9px 9px;
+      background: var(--mini-color, #ffffff);
+      box-shadow: inset 0 0 0 1px rgba(16, 36, 62, 0.08), 0 18px 24px rgba(16, 36, 62, 0.12);
+    }
+
+    .mini-shirt::before,
+    .mini-shirt::after {
+      content: "";
+      position: absolute;
+      top: 34px;
+      width: 36px;
+      height: 48px;
+      border-radius: 18px 8px 20px 14px;
+      background: inherit;
+      z-index: -1;
+    }
+
+    .mini-shirt::before {
+      left: -25px;
+      transform: rotate(18deg);
+    }
+
+    .mini-shirt::after {
+      right: -25px;
+      transform: rotate(-18deg);
+    }
+
+    .mini-shirt span {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      width: 62px;
+      transform: translate(-50%, -50%);
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 900;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .product-body {
+      padding: 15px;
+    }
+
+    .product-body h3,
+    .template-card h3,
+    .method-card h3,
+    .step h3 {
+      margin: 0 0 7px;
+      color: var(--navy);
+      font-size: 17px;
+      letter-spacing: 0;
+    }
+
+    .product-body p,
+    .template-card p,
+    .method-card p,
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .product-meta {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .catalog-band {
+      background: var(--soft);
+    }
+
+    .catalog-shell {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .catalog-tabs {
+      display: grid;
+      gap: 9px;
+    }
+
+    .tab-button {
+      min-height: 48px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: #303946;
+      text-align: left;
+      font-weight: 850;
+    }
+
+    .tab-button.active {
+      color: white;
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .catalog-panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      overflow: hidden;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .category-link {
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .category-link:nth-child(3n) {
+      border-right: 0;
+    }
+
+    .category-link .category-icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #f4fbf8;
+      overflow: hidden;
+    }
+
+    .category-icon img {
+      width: 34px;
+      height: 34px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .category-copy {
+      display: block;
+      min-width: 0;
+    }
+
+    .category-copy strong {
+      display: block;
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .category-copy span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .studio-section {
+      background:
+        linear-gradient(180deg, white 0%, #f8fafb 100%);
+    }
+
+    .studio-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .designer {
+      display: grid;
+      grid-template-columns: minmax(320px, 1fr) 340px;
+      gap: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .preview-zone {
+      min-height: 590px;
+      display: grid;
+      place-items: center;
+      padding: 34px;
+      background:
+        linear-gradient(90deg, rgba(16,36,62,0.04) 1px, transparent 1px),
+        linear-gradient(rgba(16,36,62,0.04) 1px, transparent 1px),
+        #f4f8fb;
+      background-size: 24px 24px;
+    }
+
+    .shirt-live {
+      --shirt-color: #ffffff;
+      --shirt-tint-opacity: 0;
+      position: relative;
+      width: min(360px, 78vw);
+      aspect-ratio: 1;
+      height: auto;
+      filter: drop-shadow(0 28px 32px rgba(16, 36, 62, 0.18));
+    }
+
+    .shirt-live .mock-shirt {
+      position: relative;
+      inset: auto;
+      left: auto;
+      top: auto;
+      width: 100%;
+      height: 100%;
+      background: var(--shirt-color);
+      filter: none;
+    }
+
+    .shirt-live .mock-shirt::before,
+    .shirt-live .mock-shirt::after {
+      display: none;
+    }
+
+    .live-shirt-base,
+    .live-shirt-tint {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .live-shirt-base {
+      z-index: 1;
+    }
+
+    .live-shirt-tint {
+      background: var(--shirt-color);
+      opacity: var(--shirt-tint-opacity);
+      mix-blend-mode: multiply;
+      mask: url("/custom-assets/tshirt-front-base-web.png") center / contain no-repeat;
+      -webkit-mask: url("/custom-assets/tshirt-front-base-web.png") center / contain no-repeat;
+      z-index: 2;
+    }
+
+    .design-area {
+      position: absolute;
+      left: 50%;
+      top: 34%;
+      width: 152px;
+      min-height: 178px;
+      transform: translateX(-50%);
+      display: grid;
+      place-items: center;
+      padding: 14px;
+      border: 1px dashed rgba(16, 36, 62, 0.2);
+      color: var(--navy);
+      text-align: center;
+      z-index: 2;
+    }
+
+    .design-image {
+      width: 90px;
+      height: 90px;
+      display: none;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border: 2px solid white;
+      box-shadow: 0 8px 16px rgba(16, 36, 62, 0.18);
+    }
+
+    .design-text {
+      max-width: 130px;
+      overflow-wrap: anywhere;
+      font-size: 22px;
+      line-height: 1.02;
+      font-weight: 950;
+      text-transform: uppercase;
+      color: currentColor;
+    }
+
+    .control-panel {
+      padding: 24px;
+      border-left: 1px solid var(--line);
+      background: white;
+    }
+
+    .control-group {
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .control-group:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 9px;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .field,
+    .select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field:focus,
+    .select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(38, 112, 201, 0.13);
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .choice-button {
+      min-height: 44px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: #303946;
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .choice-button.active {
+      color: white;
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--swatch);
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.58);
+    }
+
+    .swatch.active {
+      outline: 3px solid rgba(38, 112, 201, 0.24);
+      border-color: var(--blue);
+    }
+
+    .size-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .size-button {
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .size-button.active {
+      color: white;
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .qty-row {
+      display: grid;
+      grid-template-columns: 1fr 104px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .summary-panel {
+      position: sticky;
+      top: 98px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--navy);
+      color: white;
+      overflow: hidden;
+    }
+
+    .summary-head {
+      padding: 24px;
+      background:
+        linear-gradient(135deg, rgba(255,107,74,0.22), rgba(18,128,92,0.2));
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .summary-head h3 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.08;
+    }
+
+    .summary-head p {
+      margin: 8px 0 0;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 14px;
+    }
+
+    .summary-body {
+      padding: 22px 24px 24px;
+    }
+
+    .price-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 14px;
+    }
+
+    .price-line strong {
+      color: white;
+      text-align: right;
+    }
+
+    .total {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 18px;
+      color: white;
+    }
+
+    .total span {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+    }
+
+    .total strong {
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .summary-body .button {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    .note {
+      margin-top: 12px;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 12px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .step {
+      padding: 24px;
+    }
+
+    .step-number {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      background: var(--mint);
+      color: var(--green);
+      font-weight: 950;
+    }
+
+    .step-number img {
+      width: 34px;
+      height: 34px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .template-card {
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .template-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px rgba(16, 36, 62, 0.1);
+    }
+
+    .template-visual {
+      min-height: 160px;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--template-a), var(--template-b));
+      isolation: isolate;
+    }
+
+    .template-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    .template-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(16, 36, 62, 0.62), rgba(18, 128, 92, 0.38));
+      z-index: -1;
+    }
+
+    .template-visual b {
+      max-width: 160px;
+      font-size: 27px;
+      line-height: 1;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .template-card:nth-child(3) .template-visual {
+      background-image:
+        linear-gradient(135deg, rgba(16, 36, 62, 0.62), rgba(18, 128, 92, 0.5)),
+        url("/custom-assets/banner-dogs.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .template-body {
+      padding: 16px;
+    }
+
+    .method-band {
+      background: var(--navy);
+      color: white;
+    }
+
+    .method-band .section-heading h2 {
+      color: white;
+    }
+
+    .method-band .section-heading p {
+      color: rgba(255,255,255,0.7);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .method-card {
+      padding: 24px;
+      color: white;
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255,255,255,0.14);
+    }
+
+    .method-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .method-icon img {
+      width: 44px;
+      height: 44px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .method-card h3 {
+      color: white;
+    }
+
+    .method-card p {
+      color: rgba(255,255,255,0.72);
+    }
+
+    .method-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      color: var(--navy);
+      background: var(--amber);
+      font-size: 12px;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .faq-item {
+      padding: 18px 20px;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .faq-item p {
+      margin: 12px 0 0;
+      color: var(--muted);
+    }
+
+    .footer {
+      padding: 54px 0 32px;
+      color: rgba(255,255,255,0.72);
+      background: #0b1524;
+    }
+
+    .footer-grid {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      gap: 34px;
+    }
+
+    .footer h3,
+    .footer h4 {
+      margin: 0 0 12px;
+      color: white;
+    }
+
+    .footer p {
+      margin: 0;
+      max-width: 330px;
+    }
+
+    .footer ul {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .footer-bottom {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 34px auto 0;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.55);
+      font-size: 13px;
+    }
+
+    @media (max-width: 1050px) {
+      .hero-inner,
+      .studio-layout,
+      .designer,
+      .catalog-shell,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-scene {
+        min-height: 460px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .summary-panel {
+        position: static;
+      }
+
+      .control-panel {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .top-inner {
+        justify-content: center;
+      }
+
+      .top-links {
+        display: none;
+      }
+
+      .nav-inner {
+        min-height: 66px;
+      }
+
+      .icon-button {
+        display: grid;
+      }
+
+      .nav-menu {
+        position: fixed;
+        inset: 103px 14px auto;
+        display: none;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+        box-shadow: var(--shadow);
+      }
+
+      body.menu-open .nav-menu {
+        display: grid;
+      }
+
+      .nav-menu a {
+        justify-content: flex-start;
+      }
+
+      .nav-actions {
+        min-width: 0;
+      }
+
+      .nav-actions .button {
+        display: none;
+      }
+
+      .hero,
+      .hero-inner {
+        min-height: auto;
+      }
+
+      .hero-inner {
+        padding: 48px 0 82px;
+        gap: 28px;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .hero-lede {
+        font-size: 17px;
+      }
+
+      .proof-row,
+      .logo-row,
+      .steps-grid,
+      .method-grid,
+      .template-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .trust-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        display: grid;
+        gap: 12px;
+      }
+
+      .section-heading h2 {
+        font-size: 30px;
+      }
+
+      .product-grid,
+      .category-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .category-link:nth-child(3n) {
+        border-right: 1px solid var(--line);
+      }
+
+      .category-link:nth-child(2n) {
+        border-right: 0;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .top-inner,
+      .nav-inner,
+      .section-inner,
+      .trust-panel,
+      .hero-inner,
+      .footer-grid,
+      .footer-bottom {
+        width: min(100% - 28px, var(--max));
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .brand-text small {
+        display: none;
+      }
+
+      .hero-actions,
+      .proof-row,
+      .product-grid,
+      .logo-row,
+      .category-grid,
+      .steps-grid,
+      .template-grid,
+      .method-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .shirt-stack {
+        width: 320px;
+        height: 390px;
+      }
+
+      .mock-shirt {
+        left: 62px;
+        width: 200px;
+        height: 256px;
+      }
+
+      .floating-tile {
+        max-width: 200px;
+        min-height: 56px;
+        padding: 10px 12px;
+      }
+
+      .tile-two {
+        right: 0;
+        top: 176px;
+      }
+
+      .tile-three {
+        left: 6px;
+        bottom: 36px;
+      }
+
+      section {
+        padding: 62px 0;
+      }
+
+      .preview-zone {
+        min-height: 480px;
+        padding: 20px;
+      }
+
+      .control-panel {
+        padding: 18px;
+      }
+
+      .choice-grid,
+      .qty-row {
+        grid-template-columns: 1fr;
+      }
+
+      .size-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="site-top">
+      <div class="top-inner">
+        <div>Free design review on every order over $75</div>
+        <div class="top-links" aria-label="Service links">
+          <a href="#faq">Help Center</a>
+          <a href="mailto:hello@jojometro.cloud">hello@jojometro.cloud</a>
+          <span>Mon-Fri support</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Primary navigation">
+      <div class="nav-inner">
+        <a class="brand" href="#">
+          <span class="brand-mark"><img src="/custom-assets/ui-brand-logo-web.png" alt=""></span>
+          <span class="brand-text">
+            <span>Jojo Metro</span>
+            <small>Custom Wear</small>
+          </span>
+        </a>
+        <button class="icon-button" id="menuButton" aria-label="Open menu" aria-expanded="false">
+          <img src="/custom-assets/ui-menu-web.png" alt="">
+        </button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#best-sellers">T-Shirts</a></li>
+          <li><a href="#catalog">Hoodies</a></li>
+          <li><a href="#catalog">Hats</a></li>
+          <li><a href="#templates">Templates</a></li>
+          <li><a href="#methods">Printing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="button button-secondary" href="#best-sellers"><img class="button-icon-img" src="/custom-assets/ui-browse-grid-web.png" alt="">Browse Products</a>
+          <a class="button button-primary" href="/custom-editor.html"><img class="button-icon-img" src="/custom-assets/ui-start-design-web.png" alt="">Start Designing</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Online custom apparel studio</p>
+          <h1 id="hero-title">Custom tees for teams, gifts, and small runs.</h1>
+          <p class="hero-lede">Build shirts for family trips, pet portraits, staff uniforms, school events, creator merch, and one-off gifts with a clean preview before you order.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="/custom-editor.html">
+              Start with a blank shirt
+              <img class="button-icon-img" src="/custom-assets/ui-arrow-right-web.png" alt="">
+            </a>
+            <a class="button button-secondary" href="#templates"><img class="button-icon-img" src="/custom-assets/ui-template-web.png" alt="">Use a template</a>
+          </div>
+          <div class="proof-row" aria-label="Store promises">
+            <div class="proof">
+              <img class="proof-icon" src="/custom-assets/ui-no-minimum-web.png" alt="">
+              <strong>No minimums</strong>
+              <span>Order one shirt or kit out a whole team.</span>
+            </div>
+            <div class="proof">
+              <img class="proof-icon" src="/custom-assets/ui-fast-proof-web.png" alt="">
+              <strong>Fast proofing</strong>
+              <span>Preview text, color, sizing, and placement.</span>
+            </div>
+            <div class="proof">
+              <img class="proof-icon" src="/custom-assets/ui-bulk-pricing-web.png" alt="">
+              <strong>Bulk pricing</strong>
+              <span>Automatic estimates for larger runs.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-scene" aria-label="Custom t-shirt mockup">
+          <div class="shirt-stack">
+            <img class="hero-shirt-img" src="/custom-assets/home-hero-tee-web.png" alt="White custom t-shirt mockup with Metro Custom Club artwork">
+            <div class="floating-tile tile-one">
+              <span class="tile-icon"><img src="/custom-assets/ui-pick-product-web.png" alt=""></span>
+              <span><b>Pick a product</b><span>Tees, hoodies, hats</span></span>
+            </div>
+            <div class="floating-tile tile-two">
+              <span class="tile-icon"><img src="/custom-assets/ui-add-art-web.png" alt=""></span>
+              <span><b>Add your art</b><span>Upload or type it in</span></span>
+            </div>
+            <div class="floating-tile tile-three">
+              <span class="tile-icon"><img src="/custom-assets/ui-review-price-web.png" alt=""></span>
+              <span><b>Review pricing</b><span>Single or bulk orders</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="trust-panel">
+        <div class="trust-label">
+          <strong>Made for real groups</strong>
+          <span>Starter brand marks for the kinds of customers this page targets.</span>
+        </div>
+        <div class="logo-row" aria-label="Example customer categories">
+          <span class="logo-pill"><img src="/custom-assets/logo-schools-web.png" alt="">Schools</span>
+          <span class="logo-pill"><img src="/custom-assets/logo-startups-web.png" alt="">Startups</span>
+          <span class="logo-pill"><img src="/custom-assets/logo-pet-clubs-web.png" alt="">Pet Clubs</span>
+          <span class="logo-pill"><img src="/custom-assets/logo-events-web.png" alt="">Events</span>
+          <span class="logo-pill"><img src="/custom-assets/logo-creators-web.png" alt="">Creators</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="best-sellers">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>Start with the styles customers order most.</h2>
+          <p>These are positioned as quick entry points, so shoppers can choose a product and jump into the design tool without browsing the whole catalog.</p>
+        </div>
+        <div class="product-grid">
+          <a class="product-card" href="/custom-editor.html" data-product-link="Everyday Tee">
+            <div class="product-visual">
+              <img class="product-img" src="/custom-assets/home-everyday-tee-web.png" alt="Everyday Tee product mockup">
+            </div>
+            <div class="product-body">
+              <h3>Everyday Tee</h3>
+              <p>Soft cotton feel for teams, events, and daily merch.</p>
+              <div class="product-meta"><span>From $18</span><span>Design</span></div>
+            </div>
+          </a>
+          <a class="product-card" href="/custom-editor.html" data-product-link="Premium Tee">
+            <div class="product-visual">
+              <img class="product-img" src="/custom-assets/home-premium-tee-web.png" alt="Premium Tee product mockup">
+            </div>
+            <div class="product-body">
+              <h3>Premium Tee</h3>
+              <p>Retail fit, smoother fabric, stronger gift feel.</p>
+              <div class="product-meta"><span>From $24</span><span>Design</span></div>
+            </div>
+          </a>
+          <a class="product-card" href="/custom-editor.html" data-product-link="No-Minimum Tee">
+            <div class="product-visual">
+              <img class="product-img" src="/custom-assets/home-oneoff-tee-web.png" alt="No-Minimum Tee product mockup">
+            </div>
+            <div class="product-body">
+              <h3>No-Minimum Tee</h3>
+              <p>Single shirt orders for gifts and quick tests.</p>
+              <div class="product-meta"><span>From $29</span><span>Design</span></div>
+            </div>
+          </a>
+          <a class="product-card" href="/custom-editor.html" data-product-link="Pullover Hoodie">
+            <div class="product-visual">
+              <img class="product-img" src="/custom-assets/home-hoodie-web.png" alt="Pullover Hoodie product mockup">
+            </div>
+            <div class="product-body">
+              <h3>Hoodies</h3>
+              <p>Warm fleece for clubs, staff, and creator drops.</p>
+              <div class="product-meta"><span>From $39</span><span>Design</span></div>
+            </div>
+          </a>
+          <a class="product-card" href="/custom-editor.html" data-product-link="Youth Tee">
+            <div class="product-visual">
+              <img class="product-img" src="/custom-assets/home-youth-tee-web.png" alt="Youth Tee product mockup">
+            </div>
+            <div class="product-body">
+              <h3>Youth Tees</h3>
+              <p>Family matching sets and school event shirts.</p>
+              <div class="product-meta"><span>From $17</span><span>Design</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-band" id="catalog">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>Browse by product category.</h2>
+          <p>A compact catalog section gives the page a full-store feel while keeping the first version simple enough to ship as a static site.</p>
+        </div>
+        <div class="catalog-shell">
+          <div class="catalog-tabs" role="tablist" aria-label="Catalog category groups">
+            <button class="tab-button active" data-tab="tees">Custom T-Shirts</button>
+            <button class="tab-button" data-tab="fleece">Sweats & Hoodies</button>
+            <button class="tab-button" data-tab="accessories">Hats & More</button>
+            <button class="tab-button" data-tab="gifts">Pet & Gift Sets</button>
+          </div>
+          <div class="catalog-panel">
+            <div class="category-grid" id="categoryGrid" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio-section" id="studio">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>Design in the browser before you ask for a quote.</h2>
+          <p>This MVP preview lets shoppers choose product, color, size, text, quantity, and upload a sample image for the shirt front.</p>
+        </div>
+        <div class="studio-layout">
+          <div class="designer">
+            <div class="preview-zone">
+              <div class="shirt-live" id="shirtLive">
+                <div class="mock-shirt">
+                  <img class="live-shirt-base" src="/custom-assets/tshirt-front-base-web.png" alt="">
+                  <div class="live-shirt-tint"></div>
+                  <div class="design-area">
+                    <img class="design-image" id="designImage" alt="Uploaded artwork preview">
+                    <div class="design-text" id="designText">Metro Custom Club</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="control-panel">
+              <div class="control-group">
+                <label class="control-label" for="productSelect">Product</label>
+                <select class="select" id="productSelect">
+                  <option value="Everyday Tee">Everyday Tee</option>
+                  <option value="Premium Tee">Premium Tee</option>
+                  <option value="No-Minimum Tee">No-Minimum Tee</option>
+                  <option value="Pullover Hoodie">Pullover Hoodie</option>
+                  <option value="Youth Tee">Youth Tee</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="customText">Front text</label>
+                <input class="field" id="customText" maxlength="34" value="Metro Custom Club">
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Garment color</span>
+                <div class="swatches" id="swatches">
+                  <button class="swatch active" style="--swatch:#ffffff" data-color="#ffffff" aria-label="White"></button>
+                  <button class="swatch" style="--swatch:#20242a" data-color="#20242a" aria-label="Black"></button>
+                  <button class="swatch" style="--swatch:#113a5f" data-color="#113a5f" aria-label="Navy"></button>
+                  <button class="swatch" style="--swatch:#dceaf7" data-color="#dceaf7" aria-label="Powder blue"></button>
+                  <button class="swatch" style="--swatch:#f7d36f" data-color="#f7d36f" aria-label="Gold"></button>
+                  <button class="swatch" style="--swatch:#e46a54" data-color="#e46a54" aria-label="Coral"></button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Text color</span>
+                <div class="choice-grid" id="inkChoices">
+                  <button class="choice-button active" data-ink="#10243e">Navy Ink</button>
+                  <button class="choice-button" data-ink="#ffffff">White Ink</button>
+                  <button class="choice-button" data-ink="#ff6b4a">Coral Ink</button>
+                  <button class="choice-button" data-ink="#12805c">Green Ink</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="artUpload">Upload artwork</label>
+                <input class="field" id="artUpload" type="file" accept="image/*">
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Size</span>
+                <div class="size-row" id="sizes">
+                  <button class="size-button" data-size="S">S</button>
+                  <button class="size-button" data-size="M">M</button>
+                  <button class="size-button active" data-size="L">L</button>
+                  <button class="size-button" data-size="XL">XL</button>
+                  <button class="size-button" data-size="2XL">2XL</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="quantity">Quantity <span id="discountNote">Single price</span></label>
+                <div class="qty-row">
+                  <input class="field" id="quantity" type="range" min="1" max="120" value="12">
+                  <input class="field" id="quantityNumber" type="number" min="1" max="120" value="12">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary-panel" aria-label="Quote summary">
+            <div class="summary-head">
+              <img class="proof-icon" src="/custom-assets/ui-estimate-web.png" alt="">
+              <h3>Instant estimate</h3>
+              <p>Use this as a front-end quote preview before integrating checkout or a POD provider.</p>
+            </div>
+            <div class="summary-body">
+              <div class="price-line"><span>Product</span><strong id="summaryProduct">Everyday Tee</strong></div>
+              <div class="price-line"><span>Size</span><strong id="summarySize">L</strong></div>
+              <div class="price-line"><span>Quantity</span><strong id="summaryQty">12</strong></div>
+              <div class="price-line"><span>Unit estimate</span><strong id="summaryUnit">$15.30</strong></div>
+              <div class="total">
+                <span>Estimated subtotal</span>
+                <strong id="summaryTotal">$183.60</strong>
+              </div>
+              <button class="button button-primary" id="copyQuote">Copy quote details</button>
+              <p class="note" id="quoteStatus">Taxes, shipping, production method, and art review are not included in this static estimate.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>From idea to finished shirts in three steps.</h2>
+          <p>The page explains the buying path without sending visitors away from the main CTA.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-number"><img src="/custom-assets/ui-choose-base-web.png" alt=""></div>
+            <h3>Choose your base</h3>
+            <p>Start from a tee, hoodie, youth style, hat, or gift item and pick the color that matches the design.</p>
+          </div>
+          <div class="step">
+            <div class="step-number"><img src="/custom-assets/ui-build-artwork-web.png" alt=""></div>
+            <h3>Build the artwork</h3>
+            <p>Add a phrase, upload a logo, use a template, or ask for a designer-assisted proof before production.</p>
+          </div>
+          <div class="step">
+            <div class="step-number"><img src="/custom-assets/ui-print-ship-web.png" alt=""></div>
+            <h3>Print and ship</h3>
+            <p>Small runs use digital printing. Larger team orders can move to screen printing for better unit economics.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="templates" class="catalog-band">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>No design file yet? Start from a ready theme.</h2>
+          <p>Template cards double as quick actions for the live preview, which makes this first version feel interactive without a backend.</p>
+        </div>
+        <div class="template-grid">
+          <button class="template-card" data-template="Family Reunion 2026" style="--template-a:#2670c9;--template-b:#12805c">
+            <div class="template-visual"><img src="/custom-assets/template-family-web.png" alt=""><b>Family Reunion</b></div>
+            <div class="template-body">
+              <h3>Family trips</h3>
+              <p>Names, dates, places, and group memories.</p>
+            </div>
+          </button>
+          <button class="template-card" data-template="Launch Team">
+            <div class="template-visual" style="--template-a:#10243e;--template-b:#ff6b4a"><img src="/custom-assets/template-launch-web.png" alt=""><b>Launch Team</b></div>
+            <div class="template-body">
+              <h3>Business teams</h3>
+              <p>Staff tees, pop-ups, launch days, and uniforms.</p>
+            </div>
+          </button>
+          <button class="template-card" data-template="Best Dog Ever">
+            <div class="template-visual"><img src="/custom-assets/template-pet-web.png" alt=""><b>Best Dog Ever</b></div>
+            <div class="template-body">
+              <h3>Pet gifts</h3>
+              <p>Photo shirts for dog parents and pet clubs.</p>
+            </div>
+          </button>
+          <button class="template-card" data-template="Class of 2026">
+            <div class="template-visual" style="--template-a:#f5b93f;--template-b:#113a5f"><img src="/custom-assets/template-class-web.png" alt=""><b>Class of 2026</b></div>
+            <div class="template-body">
+              <h3>School events</h3>
+              <p>Class tees, clubs, teams, and fundraiser drops.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-band" id="methods">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>Match the print method to the order.</h2>
+          <p>Clear print-method positioning helps shoppers understand why one shirt, twelve shirts, and two hundred shirts may be priced differently.</p>
+        </div>
+        <div class="method-grid">
+          <div class="method-card">
+            <div class="method-icon"><img src="/custom-assets/method-digital-web.png" alt=""></div>
+            <span class="method-badge">Small runs</span>
+            <h3>Digital print</h3>
+            <p>Best for one-off gifts, photo artwork, full-color designs, and no-minimum orders.</p>
+          </div>
+          <div class="method-card">
+            <div class="method-icon"><img src="/custom-assets/method-screen-web.png" alt=""></div>
+            <span class="method-badge">Bulk orders</span>
+            <h3>Screen print</h3>
+            <p>Best for teams, events, clubs, and simple artwork where larger quantities reduce the unit price.</p>
+          </div>
+          <div class="method-card">
+            <div class="method-icon"><img src="/custom-assets/method-embroidery-web.png" alt=""></div>
+            <span class="method-badge">Premium feel</span>
+            <h3>Embroidery</h3>
+            <p>Best for hats, polos, workwear, and a more durable branded finish.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-inner">
+        <div class="faq-grid">
+          <div class="section-heading" style="display:block;margin-bottom:0">
+            <h2>Answers before checkout.</h2>
+            <p style="margin-top:14px">This FAQ is written for a custom apparel homepage and can be replaced with real production, shipping, and return policies when the supply chain is confirmed.</p>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Can customers order just one shirt?</summary>
+              <p>Yes. The page is positioned around no-minimum ordering, with larger quantities receiving estimate discounts in the preview tool.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can this connect to Shopify or a POD supplier later?</summary>
+              <p>Yes. The static controls can become Shopify product options, a custom app, or a frontend that sends artwork and order specs to a provider API.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does the preview generate production-ready artwork?</summary>
+              <p>Not yet. This first page is a conversion prototype. Production-ready file generation should be added after the POD workflow is selected.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What should be built next?</summary>
+              <p>Next steps are product data, checkout, upload validation, print-area constraints, order storage, supplier routing, and policy pages.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>Jojo Metro Custom Wear</h3>
+        <p>An original custom apparel homepage concept for tees, hoodies, hats, pet gifts, events, and team orders.</p>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#best-sellers">Custom T-Shirts</a></li>
+          <li><a href="#catalog">Hoodies</a></li>
+          <li><a href="#catalog">Hats</a></li>
+          <li><a href="#templates">Templates</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Service</h4>
+        <ul>
+          <li><a href="/custom-editor.html">Design Studio</a></li>
+          <li><a href="#methods">Print Methods</a></li>
+          <li><a href="#faq">Help Center</a></li>
+          <li><a href="mailto:hello@jojometro.cloud">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Use Cases</h4>
+        <ul>
+          <li>Family reunions</li>
+          <li>Pet portraits</li>
+          <li>Business uniforms</li>
+          <li>Creator merch</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">Copyright 2026 Jojo Metro. Prototype page for custom apparel sales flow.</div>
+  </footer>
+
+  <script>
+    const productPrices = {
+      "Everyday Tee": 18,
+      "Premium Tee": 24,
+      "No-Minimum Tee": 29,
+      "Pullover Hoodie": 39,
+      "Youth Tee": 17
+    };
+
+    const categoryData = {
+      tees: [
+        ["cat-ss", "Short Sleeve Tees", "Budget, premium, and heavyweight cuts"],
+        ["cat-ls", "Long Sleeve Tees", "Cool weather, events, and staff kits"],
+        ["cat-tn", "Tank Tops", "Summer runs and sports groups"],
+        ["cat-ld", "Ladies Styles", "Fitted tees, tanks, and soft cuts"],
+        ["cat-yd", "Youth Tees", "School, family, and kid sizes"],
+        ["cat-nm", "No-Minimum", "Single custom shirt orders"]
+      ],
+      fleece: [
+        ["cat-hd", "Pullover Hoodies", "Warm fleece with front or back prints"],
+        ["cat-zh", "Zip Hoodies", "Layered merch and team gear"],
+        ["cat-cr", "Crewnecks", "Simple branded sweatshirts"],
+        ["cat-fp", "Fleece Pants", "Matching group sets"],
+        ["cat-yh", "Youth Sweats", "Family and school event sets"],
+        ["cat-pr", "Premium Fleece", "Higher margin gift products"]
+      ],
+      accessories: [
+        ["cat-ht", "Custom Hats", "Caps, snapbacks, truckers, beanies"],
+        ["cat-pl", "Polos", "Workwear and staff uniforms"],
+        ["cat-bg", "Bags", "Totes and event giveaways"],
+        ["cat-ap", "Aprons", "Food teams and local makers"],
+        ["cat-dg", "Dog Tees", "Pet clubs and matching gifts"],
+        ["cat-ex", "Extras", "Seasonal accessories"]
+      ],
+      gifts: [
+        ["cat-pt", "Pet Portrait Tees", "Upload a dog or cat photo"],
+        ["cat-cp", "Couple Sets", "Names, dates, and inside jokes"],
+        ["cat-fm", "Family Packs", "Matching sizes for all ages"],
+        ["cat-bd", "Birthday Shirts", "One-off gifts with fast proofing"],
+        ["cat-ev", "Event Drops", "Limited run merch"],
+        ["cat-fc", "Fan Clubs", "Community and creator products"]
+      ]
+    };
+
+    const menuButton = document.getElementById("menuButton");
+    const navMenu = document.getElementById("navMenu");
+    const categoryGrid = document.getElementById("categoryGrid");
+    const productSelect = document.getElementById("productSelect");
+    const customText = document.getElementById("customText");
+    const designText = document.getElementById("designText");
+    const shirtLive = document.getElementById("shirtLive");
+    const designImage = document.getElementById("designImage");
+    const artUpload = document.getElementById("artUpload");
+    const quantity = document.getElementById("quantity");
+    const quantityNumber = document.getElementById("quantityNumber");
+    const discountNote = document.getElementById("discountNote");
+    const summaryProduct = document.getElementById("summaryProduct");
+    const summarySize = document.getElementById("summarySize");
+    const summaryQty = document.getElementById("summaryQty");
+    const summaryUnit = document.getElementById("summaryUnit");
+    const summaryTotal = document.getElementById("summaryTotal");
+    const copyQuote = document.getElementById("copyQuote");
+    const quoteStatus = document.getElementById("quoteStatus");
+
+    let selectedSize = "L";
+    let selectedInk = "#10243e";
+    let selectedColor = "#ffffff";
+
+    function colorTintOpacity(hex) {
+      if (!hex || hex.toLowerCase() === "#ffffff") return 0;
+      const value = hex.replace("#", "");
+      const r = parseInt(value.slice(0, 2), 16);
+      const g = parseInt(value.slice(2, 4), 16);
+      const b = parseInt(value.slice(4, 6), 16);
+      const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+      return Math.max(0.28, Math.min(0.72, 0.82 - luminance * 0.5));
+    }
+
+    function updateShirtColor() {
+      shirtLive.style.setProperty("--shirt-color", selectedColor);
+      shirtLive.style.setProperty("--shirt-tint-opacity", String(colorTintOpacity(selectedColor)));
+    }
+
+    function formatMoney(value) {
+      return "$" + value.toFixed(2);
+    }
+
+    function discountFor(qty) {
+      if (qty >= 72) return 0.72;
+      if (qty >= 36) return 0.78;
+      if (qty >= 12) return 0.85;
+      return 1;
+    }
+
+    function updateQuote() {
+      const product = productSelect.value;
+      const qty = Math.max(1, Math.min(120, Number(quantityNumber.value) || 1));
+      const unit = productPrices[product] * discountFor(qty);
+      const total = unit * qty;
+      summaryProduct.textContent = product;
+      summarySize.textContent = selectedSize;
+      summaryQty.textContent = String(qty);
+      summaryUnit.textContent = formatMoney(unit);
+      summaryTotal.textContent = formatMoney(total);
+      discountNote.textContent = qty >= 72 ? "28% bulk discount" : qty >= 36 ? "22% bulk discount" : qty >= 12 ? "15% bulk discount" : "Single price";
+    }
+
+    function setProduct(product) {
+      productSelect.value = product;
+      updateQuote();
+    }
+
+    function renderCategories(group) {
+      const rows = categoryData[group].map((item) => {
+        return `
+          <a class="category-link" href="/custom-editor.html" data-product-link="${item[1]}">
+            <span class="category-icon"><img src="/custom-assets/${item[0]}-web.png" alt=""></span>
+            <span class="category-copy"><strong>${item[1]}</strong><span>${item[2]}</span></span>
+          </a>
+        `;
+      });
+      categoryGrid.innerHTML = rows.join("");
+    }
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = document.body.classList.toggle("menu-open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navMenu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        document.body.classList.remove("menu-open");
+        menuButton.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.querySelectorAll(".tab-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".tab-button").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        renderCategories(button.dataset.tab);
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest("[data-product-link]");
+      if (!link) return;
+      const product = link.dataset.productLink;
+      if (product in productPrices) setProduct(product);
+    });
+
+    productSelect.addEventListener("change", updateQuote);
+
+    customText.addEventListener("input", () => {
+      const value = customText.value.trim() || "Your Design";
+      designText.textContent = value;
+    });
+
+    document.querySelectorAll(".swatch").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".swatch").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        selectedColor = button.dataset.color;
+        updateShirtColor();
+      });
+    });
+
+    document.querySelectorAll("#inkChoices .choice-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("#inkChoices .choice-button").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        selectedInk = button.dataset.ink;
+        document.querySelector(".design-area").style.color = selectedInk;
+      });
+    });
+
+    document.querySelectorAll(".size-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".size-button").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        selectedSize = button.dataset.size;
+        updateQuote();
+      });
+    });
+
+    artUpload.addEventListener("change", () => {
+      const file = artUpload.files && artUpload.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        designImage.src = reader.result;
+        designImage.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    quantity.addEventListener("input", () => {
+      quantityNumber.value = quantity.value;
+      updateQuote();
+    });
+
+    quantityNumber.addEventListener("input", () => {
+      const value = Math.max(1, Math.min(120, Number(quantityNumber.value) || 1));
+      quantityNumber.value = String(value);
+      quantity.value = String(value);
+      updateQuote();
+    });
+
+    document.querySelectorAll(".template-card").forEach((button) => {
+      button.addEventListener("click", () => {
+        customText.value = button.dataset.template;
+        designText.textContent = button.dataset.template;
+        window.location.href = "/custom-editor.html";
+      });
+    });
+
+    copyQuote.addEventListener("click", async () => {
+      const text = [
+        "Jojo Metro custom quote",
+        "Product: " + summaryProduct.textContent,
+        "Text: " + designText.textContent,
+        "Color: " + selectedColor,
+        "Ink: " + selectedInk,
+        "Size: " + selectedSize,
+        "Quantity: " + summaryQty.textContent,
+        "Unit estimate: " + summaryUnit.textContent,
+        "Subtotal estimate: " + summaryTotal.textContent
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        quoteStatus.textContent = "Quote details copied to clipboard.";
+      } catch (error) {
+        quoteStatus.textContent = text;
+      }
+      setTimeout(() => {
+        quoteStatus.textContent = "Taxes, shipping, production method, and art review are not included in this static estimate.";
+      }, 2200);
+    });
+
+    renderCategories("tees");
+    updateShirtColor();
+    document.querySelector(".design-area").style.color = selectedInk;
+    updateQuote();
+  </script>
+</body>
+</html>
